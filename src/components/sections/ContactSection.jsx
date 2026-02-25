@@ -24,31 +24,70 @@ export default function ContactSection({ contact }) {
     event.preventDefault();
     setStatus("sending");
 
+    const subject = encodeURIComponent(
+      `Freelance project inquiry from ${values.name || "Website visitor"}`
+    );
+    const body = encodeURIComponent(
+      [
+        `Name: ${values.name}`,
+        `Email: ${values.email}`,
+        "",
+        "Project details:",
+        values.message,
+      ].join("\n")
+    );
+
     window.setTimeout(() => {
+      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
       setStatus("sent");
       setValues(INITIAL_FORM);
-    }, 700);
+    }, 250);
   };
 
   return (
     <section id="contact" className="section section--content section--contact">
       <SectionHeader
         eyebrow="Contact"
-        title="Let us build something that scales"
+        title="Ready to ship faster with an AI-first engineering partner?"
         description={contact.cta}
       />
 
       <div className="contact-grid">
         <Reveal className="contact-grid__details" delay={0.08}>
           <article className="contact-card">
-            <h3>Direct</h3>
-            <a href={`mailto:${contact.email}`} data-cursor="interactive">
-              {contact.email}
-            </a>
-            <a href={`tel:${contact.phone}`} data-cursor="interactive">
-              {contact.phone}
-            </a>
-            <p>{contact.location}</p>
+            <p className="contact-card__status">{contact.availability}</p>
+            <h3>Why clients hire me</h3>
+
+            <ul className="contact-card__offerings">
+              {contact.offerings.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <div className="contact-card__meta">
+              <div>
+                <span>Response</span>
+                <strong>{contact.responseTime}</strong>
+              </div>
+              <div>
+                <span>Engagement</span>
+                <strong>{contact.engagement}</strong>
+              </div>
+              <div>
+                <span>Timezone</span>
+                <strong>{contact.timezone}</strong>
+              </div>
+            </div>
+
+            <div className="contact-card__direct">
+              <a href={`mailto:${contact.email}`} data-cursor="interactive">
+                {contact.email}
+              </a>
+              <a href={`tel:${contact.phone}`} data-cursor="interactive">
+                {contact.phone}
+              </a>
+              <p>{contact.location}</p>
+            </div>
           </article>
         </Reveal>
 
@@ -95,7 +134,7 @@ export default function ContactSection({ contact }) {
                 value={values.message}
                 onChange={handleChange}
                 rows={5}
-                placeholder="Briefly describe your project"
+                placeholder="What are you building, timeline, and the outcome you need?"
               />
             </label>
 
@@ -110,7 +149,7 @@ export default function ContactSection({ contact }) {
 
             {status === "sent" ? (
               <p className="contact-form__status" role="status">
-                Message captured. I will get back to you soon.
+                Draft opened in your email client. I will get back to you soon.
               </p>
             ) : null}
           </Motion.form>

@@ -1,7 +1,7 @@
 export const siteMeta = {
-  title: "Ali Raza Khan | Team Lead Software Engineer",
+  title: "Ali Raza Khan | AI-Focused Team Lead Software Engineer",
   description:
-    "Team Lead Software Engineer portfolio featuring full-stack architecture, AI products, and high-performance web experiences.",
+    "Freelance-ready portfolio of Ali Raza Khan featuring AI products, LLM integrations, custom chatbots, AI agents, and high-performance full-stack engineering.",
 };
 
 export const profile = {
@@ -9,9 +9,18 @@ export const profile = {
   title: "Team Lead Software Engineer",
   location: "Lahore, Pakistan",
   intro:
-    "Passionate and highly skilled software engineer with a strong focus on JavaScript development. With over 5 years of experience building dynamic and responsive web applications, I have honed my expertise in both front-end and back-end technologies like React, Vue, Express, and Nest.",
+    "I build fast, reliable web products for startups and growth teams. My work spans full-stack SaaS, performance engineering, and AI-native experiences powered by LLMs.",
   tagline:
-    "I design and ship reliable digital products with modern UX, strong architecture, and measurable performance impact.",
+    "If you need a developer who can own product thinking, architecture, and execution, I can help you ship faster with fewer risks.",
+  heroStack: [
+    "React",
+    "TypeScript",
+    "Nest.js",
+    "LLMs",
+    "LangChain",
+    "AI Agents",
+    "Custom Chatbots",
+  ],
   heroMetrics: [
     { label: "Years", value: "5+" },
     { label: "Projects", value: "15+" },
@@ -25,16 +34,18 @@ export const profile = {
 };
 
 export const about = {
-  heading: "Engineering with product intent and execution speed",
+  heading: "I help teams ship premium products with speed and confidence",
   paragraphs: [
-    "Across AI, SaaS, and platform engineering projects, I focus on turning ambiguous product ideas into dependable systems with clean implementation and deliberate UX.",
-    "I enjoy shipping software that is fast, maintainable, and resilient in production, while mentoring teams and raising engineering quality through strong architecture and review culture.",
+    "I work at the intersection of product strategy and engineering execution. From zero-to-one builds to production upgrades, I focus on measurable outcomes, not just shipping code.",
+    "My specialty is building AI-enhanced web apps with strong UX and reliable backend systems: LLM integrations, custom chatbots, AI agents, and scalable full-stack architecture.",
   ],
   highlights: [
-    "Full stack web architecture",
-    "Microservices and API design",
-    "Performance budgets and reliability",
-    "Team leadership and delivery execution",
+    "Full-stack product architecture",
+    "LLM integration and prompt workflows",
+    "Custom chatbots and AI agents",
+    "LangChain and RAG patterns",
+    "Performance and reliability optimization",
+    "Freelance-friendly communication and delivery",
   ],
 };
 
@@ -42,7 +53,7 @@ export const skillGroups = [
   {
     group: "Frontend Systems",
     description:
-      "Accessible UI, motion design, and component architecture tuned for performance.",
+      "Accessible, high-performance interfaces with modern animation and maintainable component architecture.",
     skills: [
       { name: "React.js", level: 96 },
       { name: "TypeScript", level: 94 },
@@ -53,7 +64,7 @@ export const skillGroups = [
   {
     group: "Backend and Data",
     description:
-      "Typed APIs, queue-driven processing, and scalable data flows for production systems.",
+      "Typed APIs, background jobs, data modeling, and production-safe delivery pipelines.",
     skills: [
       { name: "Node.js", level: 95 },
       { name: "Nest.js", level: 93 },
@@ -62,9 +73,20 @@ export const skillGroups = [
     ],
   },
   {
+    group: "AI Engineering",
+    description:
+      "Building AI-native product capabilities with practical architecture, observability, and control.",
+    skills: [
+      { name: "LLM Integration", level: 92 },
+      { name: "Custom Chatbots", level: 91 },
+      { name: "AI Agents", level: 88 },
+      { name: "LangChain", level: 87 },
+    ],
+  },
+  {
     group: "Cloud and Reliability",
     description:
-      "Operational discipline with observability, secure defaults, and release confidence.",
+      "Operational discipline with secure defaults, observability, and scalable runtime behavior.",
     skills: [
       { name: "AWS", level: 89 },
       { name: "Docker", level: 87 },
@@ -76,8 +98,35 @@ export const skillGroups = [
 
 export const projects = [
   {
-    id: "automato-ai",
+    id: "grant-assistant",
     code: "PRJ_001",
+    title: "Grant Assistant - AI Grantwriting Platform",
+    description:
+      "Contributed to platform features for an AI-powered grantwriting product helping nonprofits save time and win more grants.",
+    detail:
+      "Worked on product modules and delivery workflows for platform.grantassistant.ai. Focused on execution quality, UI reliability, and scalable product behavior for mission-driven users.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Redux",
+      "SaaS Platform",
+      "AI Workflows",
+      "Performance Optimization",
+    ],
+    links: [
+      { label: "Platform", href: "https://platform.grantassistant.ai" },
+      { label: "Website", href: "https://grantassistant.ai" },
+    ],
+    flags: ["Featured", "Production"],
+    outcomes: [
+      "Supported delivery of production-grade platform features",
+      "Improved user flow quality and interface consistency",
+      "Contributed to faster iteration in an AI product environment",
+    ],
+  },
+  {
+    id: "automato-ai",
+    code: "PRJ_002",
     title: "Automato AI - E-commerce Optimization App",
     description:
       "AI-powered platform for automating and optimizing Amazon product listings with high-converting content generation and real-time seller workflows.",
@@ -101,8 +150,36 @@ export const projects = [
     ],
   },
   {
+    id: "flowstate",
+    code: "PRJ_003",
+    title: "FlowState - Personal Progress Tracking App",
+    description:
+      "Open-source tracking app for managing reading, learning, media, and activities with rich metadata and analytics.",
+    detail:
+      "Built and published FlowState with Next.js 15 and TypeScript. It includes Firebase auth, Firestore sync, category-based dynamic forms, analytics dashboards, and responsive UX patterns.",
+    tech: [
+      "Next.js 15",
+      "TypeScript",
+      "Firebase Auth",
+      "Firestore",
+      "Tailwind CSS",
+      "Zustand",
+      "Zod",
+    ],
+    links: [
+      { label: "Live", href: "https://flowstate-teal.vercel.app" },
+      { label: "GitHub", href: "https://github.com/ALIRAZA47/flowstate" },
+    ],
+    flags: ["Open Source", "Featured"],
+    outcomes: [
+      "Delivered a complete product with auth, analytics, and dynamic schema-driven forms",
+      "Implemented cross-device synced tracking workflows via Firestore",
+      "Published a public repo suitable for collaboration and extension",
+    ],
+  },
+  {
     id: "bionicwp",
-    code: "PRJ_002",
+    code: "PRJ_004",
     title: "BionicWP - Managed WordPress Hosting App",
     description:
       "Managed WordPress hosting interface for streamlined site management, provisioning, and performance visibility.",
@@ -128,7 +205,7 @@ export const projects = [
   },
   {
     id: "korio-clinical",
-    code: "PRJ_003",
+    code: "PRJ_005",
     title: "Korio Clinical - User Management App",
     description:
       "Clinical user-management platform used to administer users and customers participating in medical trial workflows.",
@@ -154,13 +231,21 @@ export const projects = [
   },
   {
     id: "pinsleaf",
-    code: "PRJ_004",
+    code: "PRJ_006",
     title: "Pinsleaf - Web Link Management App",
     description:
       "Web application for organizing, categorizing, and managing saved links with a clean, efficient interface.",
     detail:
       "Built as a MERN product with practical UX patterns for bookmark organization, searchability, and a polished dashboard experience.",
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "MUI", "Stripe", "Firebase"],
+    tech: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "MUI",
+      "Stripe",
+      "Firebase",
+    ],
     links: [],
     flags: ["Case Study"],
     outcomes: [
@@ -187,6 +272,7 @@ export const experience = [
       "AWS",
       "Amazon SP API",
       "OpenAI",
+      "LLMs",
     ],
   },
   {
@@ -229,5 +315,15 @@ export const contact = {
   email: "khan47.aliraza@gmail.com",
   phone: "+92 346 4165188",
   location: "Lahore, Pakistan",
-  cta: "Tell me what you are building and where you need engineering leverage.",
+  cta: "Startup-grade execution with premium UX: fast delivery, clear communication, and production-ready code from day one.",
+  availability: "Open for freelance and contract engagements",
+  responseTime: "< 24 hours",
+  engagement: "Product builds, AI features, and performance sprints",
+  timezone: "PKT (UTC+5), async-friendly worldwide",
+  offerings: [
+    "LLM integrations and AI feature implementation",
+    "Custom chatbot and AI agent development",
+    "Full-stack MVPs and production-ready SaaS modules",
+    "Performance optimization and UX refinement",
+  ],
 };

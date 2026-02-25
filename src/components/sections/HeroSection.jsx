@@ -4,15 +4,6 @@ import MagneticButton from "../atoms/MagneticButton";
 import Reveal from "../atoms/Reveal";
 import TagPill from "../atoms/TagPill";
 
-const STACK = [
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Node",
-  "Nest",
-  "Microservices",
-];
-
 export default function HeroSection({ profile }) {
   const nodeRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -58,19 +49,19 @@ export default function HeroSection({ profile }) {
 
         <Reveal className="hero__actions" delay={0.5}>
           <MagneticButton href="#projects" ariaLabel="View projects">
-            View Projects
+            See Work
           </MagneticButton>
           <MagneticButton
             href="#contact"
             variant="ghost"
             ariaLabel="Go to contact section"
           >
-            Contact
+            Start a Project
           </MagneticButton>
         </Reveal>
 
         <Reveal className="hero__stack" delay={0.56}>
-          {STACK.map((item) => (
+          {profile.heroStack.map((item) => (
             <TagPill key={item}>{item}</TagPill>
           ))}
         </Reveal>

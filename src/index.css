@@ -136,6 +136,93 @@ a {
   opacity: 0.08;
 }
 
+.background-layers__aurora {
+  position: absolute;
+  width: min(72vw, 980px);
+  height: min(40vw, 440px);
+  border-radius: 999px;
+  filter: blur(64px);
+  opacity: 0.2;
+  will-change: transform, opacity;
+}
+
+.background-layers__aurora--one {
+  left: -20%;
+  top: 48%;
+  background: radial-gradient(
+    ellipse at 65% 50%,
+    rgba(127, 144, 255, 0.46),
+    rgba(127, 144, 255, 0)
+  );
+}
+
+.background-layers__aurora--two {
+  right: -18%;
+  top: 8%;
+  background: radial-gradient(
+    ellipse at 42% 48%,
+    rgba(108, 240, 255, 0.36),
+    rgba(108, 240, 255, 0)
+  );
+}
+
+.background-layers__beams {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+}
+
+.background-layers__beam {
+  --beam-rotate: 0deg;
+  position: absolute;
+  height: 1px;
+  width: min(52vw, 720px);
+  background: linear-gradient(
+    90deg,
+    rgba(108, 240, 255, 0),
+    rgba(108, 240, 255, 0.45),
+    rgba(127, 144, 255, 0)
+  );
+  opacity: 0.2;
+  transform-origin: left center;
+  transform: rotate(var(--beam-rotate));
+  animation: beamDrift 18s ease-in-out infinite;
+}
+
+.background-layers__beam--one {
+  --beam-rotate: 11deg;
+  top: 24%;
+  left: -10%;
+}
+
+.background-layers__beam--two {
+  --beam-rotate: -8deg;
+  top: 62%;
+  left: 18%;
+  width: min(44vw, 580px);
+  animation-duration: 21s;
+}
+
+.background-layers__beam--three {
+  --beam-rotate: -15deg;
+  top: 82%;
+  right: -6%;
+  width: min(36vw, 500px);
+  animation-duration: 24s;
+}
+
+.background-layers__particles {
+  position: absolute;
+  inset: 0;
+}
+
+.background-layers__particle {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(178, 204, 255, 0.66);
+  box-shadow: 0 0 14px rgba(108, 240, 255, 0.54);
+}
+
 .preloader {
   position: fixed;
   inset: 0;
@@ -787,7 +874,6 @@ a {
 
 .project-modal__link {
   display: inline-flex;
-  margin-top: 1rem;
   align-items: center;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
@@ -796,6 +882,13 @@ a {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.project-modal__links {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
 }
 
 .timeline {
@@ -896,6 +989,67 @@ a {
 .contact-card h3 {
   margin: 0;
   font-size: 1.08rem;
+}
+
+.contact-card__status {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.35rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(108, 240, 255, 0.42);
+  color: var(--accent-0);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 0.64rem;
+}
+
+.contact-card__offerings {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.4rem;
+  color: var(--text-1);
+}
+
+.contact-card__offerings li {
+  font-size: 0.9rem;
+}
+
+.contact-card__meta {
+  margin-top: 0.2rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.contact-card__meta div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.58rem 0.65rem;
+  border-radius: 0.72rem;
+  border: 1px solid rgba(157, 182, 237, 0.2);
+  background: rgba(7, 12, 21, 0.44);
+}
+
+.contact-card__meta span {
+  color: var(--text-2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.64rem;
+}
+
+.contact-card__meta strong {
+  color: var(--text-0);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.contact-card__direct {
+  margin-top: 0.3rem;
+  display: grid;
+  gap: 0.35rem;
 }
 
 .contact-card a,
@@ -1037,6 +1191,18 @@ a {
   }
   100% {
     background-position: -20% 0;
+  }
+}
+
+@keyframes beamDrift {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translate3d(0, 0, 0) rotate(var(--beam-rotate)) scaleX(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate3d(34px, -18px, 0) rotate(var(--beam-rotate)) scaleX(1.1);
   }
 }
 

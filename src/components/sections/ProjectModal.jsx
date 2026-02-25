@@ -83,16 +83,21 @@ export default function ProjectModal({ project, onClose }) {
               </ul>
             </div>
 
-            {project.links[0] ? (
-              <a
-                href={project.links[0].href}
-                target="_blank"
-                rel="noreferrer"
-                className="project-modal__link"
-                data-cursor="interactive"
-              >
-                Open live project
-              </a>
+            {project.links.length ? (
+              <div className="project-modal__links">
+                {project.links.map((link) => (
+                  <a
+                    key={`${project.id}-${link.href}`}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="project-modal__link"
+                    data-cursor="interactive"
+                  >
+                    Open {link.label}
+                  </a>
+                ))}
+              </div>
             ) : null}
           </Motion.div>
         </Motion.div>

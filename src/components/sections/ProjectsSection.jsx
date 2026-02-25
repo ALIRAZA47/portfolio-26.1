@@ -70,18 +70,19 @@ function ProjectCard({ project, index, onOpen }) {
           >
             Preview
           </button>
-          {project.links[0] ? (
+          {project.links.map((link) => (
             <a
-              href={project.links[0].href}
+              key={`${project.id}-${link.href}`}
+              href={link.href}
               target="_blank"
               rel="noreferrer"
               className="project-card__action project-card__action--ghost"
               data-cursor="interactive"
-              aria-label={`Open live project for ${project.title}`}
+              aria-label={`Open ${link.label} for ${project.title}`}
             >
-              {project.links[0].label}
+              {link.label}
             </a>
-          ) : null}
+          ))}
         </footer>
       </Motion.article>
     </Reveal>
