@@ -141,7 +141,7 @@ export const projects = [
       "Amazon SP API",
       "OpenAI API",
     ],
-    links: [{ label: "Live", href: "https://app.automatoai.com" }],
+    links: [],
     flags: ["Featured", "NDA"],
     outcomes: [
       "Reduced listing creation cycle with AI-assisted workflows",
@@ -258,11 +258,27 @@ export const projects = [
 
 export const experience = [
   {
-    period: "July 2025 - Present",
-    role: "Team Lead Software Engineer",
+    period: "January 2026 - Present",
+    role: "Senior Software Engineer",
+    company: "Grant Assistant",
+    summary:
+      "Building AI-powered grantwriting platform features with focus on scalable backend systems, LLM integrations, and production-grade delivery.",
+    stack: [
+      "Nest.js",
+      "AWS",
+      "LLMs",
+      "Langchain",
+      "TypeScript",
+      "React",
+      "Microservices",
+    ],
+  },
+  {
+    period: "July 2025 - December 2025",
+    role: "Senior Software Engineer",
     company: "Automato AI",
     summary:
-      "Leading architecture and implementation of AI-powered products while driving development standards, delivery quality, and microservices scalability.",
+      "Led architecture and implementation of AI-powered products while driving development standards, delivery quality, and microservices scalability.",
     stack: [
       "Nest.js",
       "React.js",
