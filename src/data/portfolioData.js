@@ -30,6 +30,7 @@ export const profile = {
   social: [
     { label: "GitHub", href: "https://github.com/ALIRAZA47" },
     { label: "LinkedIn", href: "https://linkedin.com/in/khanaliraza" },
+    { label: "Email", href: "mailto:khan47.aliraza@gmail.com" },
   ],
 };
 

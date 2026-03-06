@@ -34,18 +34,24 @@ export default function SkillsSection({ groups }) {
 
       <div className="skills-grid">
         {groups.map((group, index) => (
-          <Reveal className="skill-card" key={group.group} delay={0.08 * index}>
-            <h3 className="skill-card__title">{group.group}</h3>
-            <p className="skill-card__description">{group.description}</p>
-            <ul className="skill-card__list">
-              {group.skills.map((item, skillIndex) => (
-                <SkillBar
-                  key={item.name}
-                  item={item}
-                  delay={0.06 * skillIndex + index * 0.08}
-                />
-              ))}
-            </ul>
+          <Reveal key={group.group} delay={0.08 * index}>
+            <Motion.div
+              className="skill-card"
+              whileHover={{ y: -5, borderColor: "rgba(108, 240, 255, 0.35)" }}
+              transition={{ type: "spring", stiffness: 320, damping: 24 }}
+            >
+              <h3 className="skill-card__title">{group.group}</h3>
+              <p className="skill-card__description">{group.description}</p>
+              <ul className="skill-card__list">
+                {group.skills.map((item, skillIndex) => (
+                  <SkillBar
+                    key={item.name}
+                    item={item}
+                    delay={0.06 * skillIndex + index * 0.08}
+                  />
+                ))}
+              </ul>
+            </Motion.div>
           </Reveal>
         ))}
       </div>

@@ -3,6 +3,7 @@ import { motion as Motion, useMotionValue, useReducedMotion, useSpring } from "f
 import Reveal from "../atoms/Reveal";
 import SectionHeader from "../atoms/SectionHeader";
 import TagPill from "../atoms/TagPill";
+import { IconExternalLink } from "../atoms/Icons";
 import { easing } from "../../utils/motion";
 
 const ProjectModal = lazy(() => import("./ProjectModal"));
@@ -71,7 +72,7 @@ function ProjectCard({ project, index, onOpen }) {
             Preview
           </button>
           {project.links.map((link) => (
-            <a
+            <Motion.a
               key={`${project.id}-${link.href}`}
               href={link.href}
               target="_blank"
@@ -79,9 +80,13 @@ function ProjectCard({ project, index, onOpen }) {
               className="project-card__action project-card__action--ghost"
               data-cursor="interactive"
               aria-label={`Open ${link.label} for ${project.title}`}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 400, damping: 22 }}
             >
-              {link.label}
-            </a>
+              <IconExternalLink size={14} />
+              <span>{link.label}</span>
+            </Motion.a>
           ))}
         </footer>
       </Motion.article>

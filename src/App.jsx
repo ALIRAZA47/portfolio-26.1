@@ -6,6 +6,8 @@ import CustomCursor from "./components/organisms/CustomCursor";
 import Preloader from "./components/organisms/Preloader";
 import BackgroundLayers from "./components/organisms/BackgroundLayers";
 import SectionFallback from "./components/atoms/SectionFallback";
+import LazySection from "./components/atoms/LazySection";
+import BackToTop from "./components/atoms/BackToTop";
 import { about, contact, experience, profile, projects, siteMeta, skillGroups } from "./data/portfolioData";
 import { useLenis } from "./hooks/useLenis";
 
@@ -61,26 +63,38 @@ export default function App() {
           <main className={`main ${isPreloading ? "main--loading" : ""}`}>
             <HeroSection profile={profile} />
 
-            <Suspense fallback={<SectionFallback />}>
-              <AboutSection about={about} />
-            </Suspense>
+            <LazySection fallback={<SectionFallback />}>
+              <Suspense fallback={<SectionFallback />}>
+                <AboutSection about={about} />
+              </Suspense>
+            </LazySection>
 
-            <Suspense fallback={<SectionFallback />}>
-              <SkillsSection groups={skillGroups} />
-            </Suspense>
+            <LazySection fallback={<SectionFallback />}>
+              <Suspense fallback={<SectionFallback />}>
+                <SkillsSection groups={skillGroups} />
+              </Suspense>
+            </LazySection>
 
-            <Suspense fallback={<SectionFallback minHeight="58vh" />}>
-              <ProjectsSection projects={projects} />
-            </Suspense>
+            <LazySection fallback={<SectionFallback minHeight="58vh" />} minHeight="58vh">
+              <Suspense fallback={null}>
+                <ProjectsSection projects={projects} />
+              </Suspense>
+            </LazySection>
 
-            <Suspense fallback={<SectionFallback />}>
-              <ExperienceSection experience={experience} />
-            </Suspense>
+            <LazySection fallback={<SectionFallback />}>
+              <Suspense fallback={<SectionFallback />}>
+                <ExperienceSection experience={experience} />
+              </Suspense>
+            </LazySection>
 
-            <Suspense fallback={<SectionFallback minHeight="44vh" />}>
-              <ContactSection contact={contact} />
-            </Suspense>
+            <LazySection fallback={<SectionFallback minHeight="44vh" />} minHeight="44vh">
+              <Suspense fallback={null}>
+                <ContactSection contact={contact} />
+              </Suspense>
+            </LazySection>
           </main>
+
+          <BackToTop />
 
           <footer className="site-footer">
             <p>{new Date().getFullYear()} Ali Raza Khan. Built with React + Vite.</p>

@@ -41,8 +41,18 @@ export default function Preloader({ isVisible }) {
               <Motion.div
                 className="preloader__meter-fill"
                 initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                animate={{
+                  scaleX: 1,
+                  boxShadow: [
+                    "0 0 0 rgba(108, 240, 255, 0)",
+                    "0 0 20px rgba(108, 240, 255, 0.5)",
+                    "0 0 0 rgba(108, 240, 255, 0)",
+                  ],
+                }}
+                transition={{
+                  scaleX: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+                  boxShadow: { duration: 0.9, ease: "easeOut" },
+                }}
               />
             </Motion.div>
           </Motion.div>

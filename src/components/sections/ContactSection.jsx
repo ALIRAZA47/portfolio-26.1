@@ -2,6 +2,12 @@ import { useState } from "react";
 import { motion as Motion } from "framer-motion";
 import Reveal from "../atoms/Reveal";
 import SectionHeader from "../atoms/SectionHeader";
+import {
+  IconMail,
+  IconPhone,
+  IconMapPin,
+  IconSend,
+} from "../atoms/Icons";
 
 const INITIAL_FORM = {
   name: "",
@@ -54,7 +60,11 @@ export default function ContactSection({ contact }) {
 
       <div className="contact-grid">
         <Reveal className="contact-grid__details" delay={0.08}>
-          <article className="contact-card">
+          <Motion.article
+            className="contact-card"
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 320, damping: 24 }}
+          >
             <p className="contact-card__status">{contact.availability}</p>
             <h3>Why clients hire me</h3>
 
@@ -80,15 +90,28 @@ export default function ContactSection({ contact }) {
             </div>
 
             <div className="contact-card__direct">
-              <a href={`mailto:${contact.email}`} data-cursor="interactive">
-                {contact.email}
+              <a
+                href={`mailto:${contact.email}`}
+                className="contact-card__direct-link"
+                data-cursor="interactive"
+              >
+                <IconMail size={16} />
+                <span>{contact.email}</span>
               </a>
-              <a href={`tel:${contact.phone}`} data-cursor="interactive">
-                {contact.phone}
+              <a
+                href={`tel:${contact.phone}`}
+                className="contact-card__direct-link"
+                data-cursor="interactive"
+              >
+                <IconPhone size={16} />
+                <span>{contact.phone}</span>
               </a>
-              <p>{contact.location}</p>
+              <p className="contact-card__direct-line">
+                <IconMapPin size={16} />
+                <span>{contact.location}</span>
+              </p>
             </div>
-          </article>
+          </Motion.article>
         </Reveal>
 
         <Reveal className="contact-grid__form" delay={0.14}>
@@ -144,7 +167,10 @@ export default function ContactSection({ contact }) {
               data-cursor="interactive"
               disabled={status === "sending"}
             >
-              {status === "sending" ? "Sending..." : "Send Message"}
+              <IconSend size={18} />
+              <span>
+                {status === "sending" ? "Sending..." : "Send Message"}
+              </span>
             </button>
 
             {status === "sent" ? (

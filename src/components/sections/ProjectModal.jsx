@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
 import { createPortal } from "react-dom";
 import TagPill from "../atoms/TagPill";
+import { IconExternalLink, IconClose } from "../atoms/Icons";
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -56,14 +57,18 @@ export default function ProjectModal({ project, onClose }) {
                 <p className="project-modal__code">{project.code}</p>
                 <h3 className="project-modal__title">{project.title}</h3>
               </div>
-              <button
+              <Motion.button
                 type="button"
                 onClick={onClose}
                 className="project-modal__close"
                 aria-label="Close project preview"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
               >
-                Close
-              </button>
+                <IconClose size={16} />
+                <span>Close</span>
+              </Motion.button>
             </header>
 
             <p className="project-modal__description">{project.detail}</p>
@@ -86,16 +91,20 @@ export default function ProjectModal({ project, onClose }) {
             {project.links.length ? (
               <div className="project-modal__links">
                 {project.links.map((link) => (
-                  <a
+                  <Motion.a
                     key={`${project.id}-${link.href}`}
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
                     className="project-modal__link"
                     data-cursor="interactive"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 22 }}
                   >
-                    Open {link.label}
-                  </a>
+                    <IconExternalLink size={16} />
+                    <span>Open {link.label}</span>
+                  </Motion.a>
                 ))}
               </div>
             ) : null}
